@@ -3,7 +3,7 @@
   imports = [ inputs.treefmt-nix.flakeModule ];
 
   perSystem =
-    { lib, pkgs, ... }:
+    { ... }:
     {
       treefmt = {
         # Used to find the project root
