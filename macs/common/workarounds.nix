@@ -32,4 +32,18 @@
     '';
     serviceConfig.StartInterval = 3600;
   };
+
+  # Linux has a tmpfiles rule for pruning, MacOS has nothing
+  launchd.daemons.prune-stale-build-dirs = {
+    script = ''
+      find /nix/var/nix/builds \
+        -ignore_readdir_race \
+        -mindepth 1 \
+        -maxdepth 1 \
+        -type d \
+        -mmin +2880 \
+        -exec rm -rf {} +
+    '';
+    serviceConfig.StartInterval = 86400;
+  };
 }
