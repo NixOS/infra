@@ -126,6 +126,28 @@
                     labels.severity = "warning";
                     annotations.summary = "systemd unit {{ $labels.name }} on {{ $labels.instance }} has been down for more than 15 minutes.";
                   }
+                  {
+                    alert = "OsAlmostUnsupported";
+                    expr =
+                      let
+                        twoWeeksInSeconds = 2 * 7 * 24 * 60 * 60;
+                      in
+                      ''
+                        node_os_support_end_timestamp_seconds - time() < ${twoWeeksInSeconds}
+                      '';
+                    for = "15m";
+                    labels.severity = "warning";
+                    annotations.summary = "{{ $labels.instance }} is running an OS that will be unsupported soon.";
+                  }
+                  {
+                    alert = "OsUnsupported";
+                    expr = ''
+                      node_os_support_end_timestamp_seconds - time() < 0
+                    '';
+                    for = "15m";
+                    labels.severity = "critical";
+                    annotations.summary = "{{ $labels.instance }} is running an unsupported OS."
+                  }
                 ];
               }
               {
