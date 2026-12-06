@@ -103,6 +103,45 @@
             }
           ];
         };
+
+        mkFederationReceiver = idx: {
+          worker_app = "synapse.app.generic_worker";
+          worker_listeners = [
+            {
+              path = "/run/matrix-synapse/federation_receiver${toString idx}.sock";
+              type = "http";
+              x_forwarded = true;
+              resources = [
+                {
+                  names = [
+                    "federation"
+                    "metrics"
+                  ];
+                }
+              ];
+            }
+          ];
+        };
+
+        mkStreamWriter = idx: {
+          worker_app = "synapse.app.generic_worker";
+          worker_listeners = [
+            {
+              path = "/run/matrix-synapse/stream_writer${toString idx}.sock";
+              type = "http";
+              x_forwarded = true;
+              resources = [
+                {
+                  names = [
+                    "replication"
+                    "metrics"
+                  ];
+                }
+              ];
+            }
+          ];
+        };
+
       in
       {
         client1 = mkClientWorker 1;
@@ -111,8 +150,9 @@
         client4 = mkClientWorker 4;
         federation_sender1 = mkFederationSender 1;
         federation_sender2 = mkFederationSender 2;
-        federation_sender3 = mkFederationSender 3;
-        federation_sender4 = mkFederationSender 4;
+        federation_receiver1 = mkFederationReceiver 1;
+        federation_receiver2 = mkFederationReceiver 2;
+        stream_writer1 = mkStreamWriter 1;
       };
 
     # https://github.com/element-hq/synapse/blob/master/docs/usage/configuration/config_documentation.md
@@ -151,9 +191,13 @@
       federation_sender_instances = [
         "federation_sender1"
         "federation_sender2"
-        "federation_sender3"
-        "federation_sender4"
       ];
+
+      stream_writers = {
+        events = [
+          "stream_writer1"
+        ];
+      };
 
       instance_map = {
         main = {
@@ -165,11 +209,8 @@
         federation_sender2 = {
           path = "/run/matrix-synapse/federation_sender2.sock";
         };
-        federation_sender3 = {
-          path = "/run/matrix-synapse/federation_sender3.sock";
-        };
-        federation_sender4 = {
-          path = "/run/matrix-synapse/federation_sender4.sock";
+        stream_writer1 = {
+          path = "/run/matrix-synapse/stream_writer1.sock";
         };
       };
 
@@ -237,17 +278,29 @@
       synapse_client4.servers = {
         "unix:/run/matrix-synapse/client2.sock" = { };
       };
+      synapse_federation_receivers = {
+        servers = {
+          "unix:/run/matrix-synapse/federation_receiver1.sock" = { };
+          "unix:/run/matrix-synapse/federation_receiver2.sock" = { };
+        };
+        extraConfig = ''
+          ip_hash;
+        '';
+      };
+      synapse_federation_receiver1.servers = {
+        "unix:/run/matrix-synapse/federation_receiver1.sock" = { };
+      };
+      synapse_federation_receiver2.servers = {
+        "unix:/run/matrix-synapse/federation_receiver2.sock" = { };
+      };
       synapse_federation_sender1.servers = {
         "unix:/run/matrix-synapse/federation_sender1.sock" = { };
       };
       synapse_federation_sender2.servers = {
         "unix:/run/matrix-synapse/federation_sender2.sock" = { };
       };
-      synapse_federation_sender3.servers = {
-        "unix:/run/matrix-synapse/federation_sender3.sock" = { };
-      };
-      synapse_federation_sender4.servers = {
-        "unix:/run/matrix-synapse/federation_sender4.sock" = { };
+      synapse_stream_writer1.servers = {
+        "unix:/run/matrix-synapse/stream_writer1.sock" = { };
       };
     };
     appendHttpConfig = ''
@@ -264,6 +317,33 @@
         ~^/_matrix/client/(api/v1|r0|v3|unstable)/join/ synapse_client;
         ~^/_matrix/client/(api/v1|r0|v3|unstable)/knock/ synapse_client;
         ~^/_matrix/client/(api/v1|r0|v3|unstable)/profile/ synapse_client;
+
+        # Federation requests
+        ~^/_matrix/federation/v1/version$ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/event/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/state/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/state_ids/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/backfill/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/get_missing_events/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/publicRooms synapse_federation_receivers;
+        ~^/_matrix/federation/v1/query/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/make_join/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/make_leave/ synapse_federation_receivers;
+        ~^/_matrix/federation/(v1|v2)/send_join/ synapse_federation_receivers;
+        ~^/_matrix/federation/(v1|v2)/send_leave/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/make_knock/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/send_knock/ synapse_federation_receivers;
+        ~^/_matrix/federation/(v1|v2)/invite/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/event_auth/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/timestamp_to_event/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/exchange_third_party_invite/ synapse_federation_receivers;
+        ~^/_matrix/federation/v1/user/devices/ synapse_federation_receivers;
+        ~^/_matrix/key/v2/query synapse_federation_receivers;
+        ~^/_matrix/federation/v1/hierarchy/ synapse_federation_receivers;
+
+        # Inbound federation transaction request
+        ~^/_matrix/federation/v1/send/ synapse_federation_receivers;
+
       }
 
       map $uri $metrics_backend {
@@ -275,8 +355,9 @@
         /metrics/client4 synapse_client4;
         /metrics/federation_sender1 synapse_federation_sender1;
         /metrics/federation_sender2 synapse_federation_sender2;
-        /metrics/federation_sender3 synapse_federation_sender3;
-        /metrics/federation_sender4 synapse_federation_sender4;
+        /metrics/federation_receiver1 synapse_federation_receiver1;
+        /metrics/federation_receiver2 synapse_federation_receiver2;
+        /metrics/stream_writer1 synapse_stream_writer1;
       }
     '';
     virtualHosts."matrix.nixos.org" = {

@@ -46,8 +46,19 @@
               indices = [
                 1
                 2
-                3
-                4
+              ];
+            }
+            {
+              job = "federation_receiver";
+              indices = [
+                1
+                2
+              ];
+            }
+            {
+              job = "stream_writer";
+              indices = [
+                1
               ];
             }
           ]
