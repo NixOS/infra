@@ -123,6 +123,25 @@
           ];
         };
 
+        mkStreamWriter = idx: {
+          worker_app = "synapse.app.generic_worker";
+          worker_listeners = [
+            {
+              path = "/run/matrix-synapse/stream_writer${toString idx}.sock";
+              type = "http";
+              x_forwarded = true;
+              resources = [
+                {
+                  names = [
+                    "replication"
+                    "metrics"
+                  ];
+                }
+              ];
+            }
+          ];
+        };
+
       in
       {
         client1 = mkClientWorker 1;
@@ -133,6 +152,7 @@
         federation_sender2 = mkFederationSender 2;
         federation_receiver1 = mkFederationReceiver 1;
         federation_receiver2 = mkFederationReceiver 2;
+        stream_writer1 = mkStreamWriter 1;
       };
 
     # https://github.com/element-hq/synapse/blob/master/docs/usage/configuration/config_documentation.md
@@ -173,6 +193,12 @@
         "federation_sender2"
       ];
 
+      stream_writers = {
+        events = [
+          "stream_writer1"
+        ];
+      };
+
       instance_map = {
         main = {
           path = "/run/matrix-synapse/replication.sock";
@@ -182,6 +208,9 @@
         };
         federation_sender2 = {
           path = "/run/matrix-synapse/federation_sender2.sock";
+        };
+        stream_writer1 = {
+          path = "/run/matrix-synapse/stream_writer1.sock";
         };
       };
 
@@ -270,6 +299,9 @@
       synapse_federation_sender2.servers = {
         "unix:/run/matrix-synapse/federation_sender2.sock" = { };
       };
+      synapse_stream_writer1.servers = {
+        "unix:/run/matrix-synapse/stream_writer1.sock" = { };
+      };
     };
     appendHttpConfig = ''
       # Updated for 1.159.0
@@ -325,6 +357,7 @@
         /metrics/federation_sender2 synapse_federation_sender2;
         /metrics/federation_receiver1 synapse_federation_receiver1;
         /metrics/federation_receiver2 synapse_federation_receiver2;
+        /metrics/stream_writer1 synapse_stream_writer1;
       }
     '';
     virtualHosts."matrix.nixos.org" = {

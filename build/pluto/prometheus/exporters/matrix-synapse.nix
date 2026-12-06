@@ -55,6 +55,12 @@
                 2
               ];
             }
+            {
+              job = "stream_writer";
+              indices = [
+                1
+              ];
+            }
           ]
       );
     }
