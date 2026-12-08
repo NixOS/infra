@@ -1,13 +1,15 @@
-#include <regex>
+#include <filesystem>
 
 #include <nlohmann/json.hpp>
 
+#include <nix/util/file-system.hh>
 #include <nix/util/signals.hh>
 #include <nix/util/thread-pool.hh>
 
-#include <nix/store/nar-info.hh>
-#include <nix/store/s3-binary-cache-store.hh>
+#include <nix/store/binary-cache-store.hh>
 #include <nix/store/sqlite.hh>
+#include <nix/store/store-api.hh>
+#include <nix/store/store-open.hh>
 
 #include <nix/main/shared.hh>
 
@@ -22,11 +24,13 @@ void mainWrapped(int argc, char * * argv)
 
     if (argc != 3) throw Error("usage: index-debuginfo DEBUG-DB BINARY-CACHE-URI");
 
-    Path debugDbPath = argv[1];
+    auto debugDbPath = std::filesystem::path(argv[1]);
     std::string binaryCacheUri = argv[2];
 
-    if (hasSuffix(binaryCacheUri, "/")) binaryCacheUri.pop_back();
-    auto binaryCache = openStore(binaryCacheUri).cast<S3BinaryCacheStore>();
+    if (hasSuffix(binaryCacheUri, "/")) {
+        binaryCacheUri.pop_back();
+    }
+    auto binaryCache = openStore(binaryCacheUri).cast<BinaryCacheStore>();
 
     ThreadPool threadPool(25);
 
@@ -48,7 +52,7 @@ void mainWrapped(int argc, char * * argv)
         binaryCache->upsertFile(key, json.dump(), "application/json");
     };
 
-    auto db = SQLite(debugDbPath);
+    auto db = SQLite(debugDbPath, {});
 
     auto stmt = SQLiteStmt(db, "select build_id, url, filename from DebugInfo;");
     auto query = stmt.use();
