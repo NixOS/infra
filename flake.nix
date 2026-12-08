@@ -50,9 +50,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixocaine.url = "git+https://git.madhouse-project.org/iocaine/nixocaine";
-    nixocaine.inputs.nixpkgs.follows = "nixpkgs";
-
     rfc39 = {
       url = "github:NixOS/rfc39";
       inputs.nixpkgs.follows = "nixpkgs";

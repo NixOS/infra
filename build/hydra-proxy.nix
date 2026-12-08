@@ -13,10 +13,6 @@ let
 in
 
 {
-  imports = [
-    inputs.nixocaine.nixosModules.default
-  ];
-
   networking.firewall.allowedTCPPorts = [
     80
     443
@@ -24,7 +20,8 @@ in
 
   services.iocaine = {
     enable = true;
-    config = {
+    package = pkgs.iocaine;
+    settings = {
       handler.default.config = {
         "ai-robots-txt-path" = "${inputs.ai-robots-txt}/robots.json";
         sources = {
@@ -138,7 +135,7 @@ in
     '';
 
     upstreams = {
-      iocaine.servers."unix:${config.services.iocaine.config.server.default.bind}" = { };
+      iocaine.servers."unix:${config.services.iocaine.settings.server.default.bind}" = { };
       hydra-server.servers."127.0.0.1:3000" = { };
     };
 
