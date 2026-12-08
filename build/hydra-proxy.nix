@@ -121,10 +121,6 @@ in
 
     proxyTimeout = "900s";
 
-    appendConfig = ''
-      worker_processes auto;
-    '';
-
     appendHttpConfig = ''
       limit_req_zone $binary_remote_addr zone=hydra-server:8m rate=2r/s;
       limit_req_status 429;
@@ -200,7 +196,9 @@ in
       };
 
       locations."/static/" = {
-        alias = "${config.services.hydra-dev.package}/libexec/hydra/root/static/";
+        alias = "${
+          inputs.hydra.packages.${pkgs.stdenv.hostPlatform.system}.hydra-perl
+        }/libexec/hydra/root/static/";
       };
 
       # Live build-log tailing, matching `ws_endpoint` in hydra.nix.
