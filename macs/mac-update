@@ -18,9 +18,6 @@ update root@eager-heisenberg.mac.nixos.org
 update root@kind-lumiere.mac.nixos.org
 update root@norwegian-blue.mac.nixos.org
 # ofborg (MacStadium)
-update root@mac01.ofborg.org
-update root@mac02.ofborg.org
-update root@mac03.ofborg.org
 update root@mac04.ofborg.org
 update root@mac05.ofborg.org
 
