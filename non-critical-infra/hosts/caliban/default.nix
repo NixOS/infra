@@ -14,7 +14,6 @@
     ../../modules/common.nix
     ../../modules/debuginfod
     ../../modules/draupnir.nix
-    ../../modules/backup.nix
     ../../modules/element-web.nix
     ../../modules/limesurvey.nix
     ../../modules/matrix-synapse.nix

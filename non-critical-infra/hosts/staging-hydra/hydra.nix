@@ -12,7 +12,12 @@ in
   imports = [
     inputs.hydra-staging.nixosModules.web-app
     inputs.hydra-staging.nixosModules.queue-runner
+    ../../modules/postgresql.nix
   ];
+
+  fileSystems."/var/lib/postgresql".device = "tank/var/postgresql";
+
+  services.backup.enable = false;
 
   networking.firewall.allowedTCPPorts = [
     9198 # queue-runnner metrics
