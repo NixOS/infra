@@ -1,0 +1,92 @@
+commit f42e5a99373808561671bd254071e7edd030312c
+Author: Martin Weinelt <hexa@darmstadt.ccc.de>
+Date:   Sun Nov 29 14:53:24 2026 +0100
+
+    Create silence URL template from alert labels
+
+diff --git a/src/utils.js b/src/utils.js
+index f71935f..ee6d64c 100644
+--- a/src/utils.js
++++ b/src/utils.js
+@@ -23,7 +23,21 @@ const utils = {
+         return roomId
+     },
+ 
+-    formatAlert: data => {
++    getSilenceURL: (alert, externalURL) => {
++        /*
++        Construct a precise silence URL from labels on this alert
++        */
++        if (!externalURL) {
++            return ''
++        }
++        const matchers = Object.entries(alert.labels)
++            .map(([label, value]) => `${label}="${value}"`)
++            .join(",")
++        const filter = encodeURIComponent(`{${matchers}}`)
++        return `${externalURL.replace(/\/+$/, '')}/#/silences/new?filter=${filter}`
++    },
++
++    formatAlert: (data, externalURL) => {
+         /*
+         Format a single alert into a message string.
+          */
+@@ -91,6 +105,9 @@ const utils = {
+                     if (url.includes('{generatorURL}')) {
+                         url = url.replace('{generatorURL}', data.generatorURL)
+                     }
++                    if (url.includes('{silenceURL}')) {
++                        url = url.replace('{silenceURL}', utils.getSilenceURL(data, externalURL))
++                    }
+ 
+                     // This is a way to check if the `url` contains a single
+                     // annotation. If it's a single annotation and the data for
+@@ -129,7 +146,7 @@ const utils = {
+         let alerts = []
+ 
+         data.alerts.forEach(alert => {
+-            alerts.push(utils.formatAlert(alert))
++            alerts.push(utils.formatAlert(alert, data.externalURL))
+         })
+         return alerts
+     },
+diff --git a/tests/utils.test.js b/tests/utils.test.js
+new file mode 100644
+index 0000000..236b6e4
+--- /dev/null
++++ b/tests/utils.test.js
+@@ -0,0 +1,34 @@
++/* eslint-disable no-undef */
++const chai = require('chai')
++const fixtures = require('./fixtures')
++const utils = require('../src/utils')
++
++const expect = chai.expect
++require('dotenv').config({path: '.env.default'})
++
++describe('utils', function() {
++    describe('formatAlert', function() {
++        before(() => {
++            this.prev = process.env.ALERT_LINKS
++            process.env.ALERT_LINKS = '🔕 Silence:{silenceURL}'
++        })
++        after(() => {
++            process.env.ALERT_LINKS = this.prev
++        })
++
++        it('renders the silence link into the message', () => {
++            const message = utils.formatAlert(fixtures.alerts.alerts[0], fixtures.alerts.externalURL)
++            expect(message).to.include(
++                '<a href=" http://1.2.3.4/#/silences/new?filter=' +
++                '%7Balertname%3D%22DiskSpace%22' +
++                '%2Cdevice%3D%22%2Fdev%2Fsda1%22' +
++                '%2Cfstype%3D%22ext4%22' +
++                '%2Chost%3D%22foo%22' +
++                '%2Cinstance%3D%221.2.3.4%22' +
++                '%2Cjob%3D%22node%22' +
++                '%2Cmountpoint%3D%22%2F%22%7D' +
++                ' ">'
++            )
++        })
++    })
++})
