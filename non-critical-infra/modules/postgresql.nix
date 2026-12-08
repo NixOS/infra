@@ -1,8 +1,13 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   fileSystems."/var/lib/postgresql" = {
-    device = "zroot/root/postgresql";
+    device = lib.mkDefault "zroot/root/postgresql";
     fsType = "zfs";
     options = [ "zfsutil" ];
   };
@@ -10,7 +15,7 @@
   services.postgresql = {
     enable = true;
     enableJIT = true;
-    package = pkgs.postgresql_16_jit;
+    package = pkgs.postgresql_18;
   };
 
   # create database dumps

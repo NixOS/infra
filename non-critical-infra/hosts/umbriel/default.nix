@@ -11,7 +11,6 @@
     inputs.srvos.nixosModules.server
     inputs.srvos.nixosModules.hardware-hetzner-cloud-arm
     ../../modules/common.nix
-    ../../modules/backup.nix
     ../../modules/mailserver
   ];
 

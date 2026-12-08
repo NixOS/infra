@@ -1,7 +1,6 @@
 { config, ... }:
 {
   imports = [
-    ./backup.nix
     ./postfix.nix
   ];
 

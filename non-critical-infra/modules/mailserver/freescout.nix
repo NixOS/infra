@@ -11,6 +11,7 @@
     # TODO: remove once we're on NixOS 26.11 which has the freescout module.
     "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/freescout.nix"
     ../nginx.nix
+    ../postgresql.nix
   ];
 
   # TODO: remove once we're on NixOS 26.11.
