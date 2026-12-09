@@ -687,16 +687,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796758884,
+        "lastModified": 1796760624,
         "narHash": "sha256-9qpqhkk9qG9JbBc5W4xGU226IWOdiiTcmXw+TVdW1RI=",
         "owner": "NixOS",
         "repo": "ofborg",
-        "rev": "0382e0f144b42a759f7f49b4319266da404f9a8e",
+        "rev": "e9c8708fc7c599b7aa520f003dc72d80b1ee9c9f",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.11",
         "repo": "ofborg",
         "type": "github"
       }
