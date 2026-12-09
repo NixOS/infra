@@ -47,7 +47,7 @@
   nix.package = pkgs.nixVersions.latest;
 
   nix.settings.auto-optimise-store = lib.mkForce false;
-  nix.settings.cores = config.nix.settings.max-jobs / 3 * 2;
+  nix.settings.cores = lib.mkForce (config.nix.settings.max-jobs / 3 * 2);
   nix.settings.max-jobs = 24;
 
   boot.kernelParams = [ "zfs.zfs_arc_max=${toString (24 * 1024 * 1024 * 1024)}" ]; # 24GB, try to limit OOM kills / reboots
