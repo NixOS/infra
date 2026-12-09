@@ -18,6 +18,7 @@
     ../../modules/limesurvey.nix
     ../../modules/matrix-synapse.nix
     ../../modules/owncast.nix
+    ../../modules/policyserv.nix
     ../../modules/vaultwarden.nix
     ../../modules/docuseal.nix
     ./nixpkgs-swh.nix
