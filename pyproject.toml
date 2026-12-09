@@ -15,6 +15,9 @@ lint.ignore = [
   # Unused function argument
   "ARG001",
 
+  # Copyright headers
+  "CPY001",
+
   ## breaks with nix-shell
   # Shebang should be at the beginning of the file
   "EXE005",

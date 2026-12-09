@@ -8,7 +8,7 @@
 
 {
   imports = [
-    inputs.simple-nixos-mailserver.nixosModule
+    inputs.simple-nixos-mailserver.nixosModules.default
     ./dmarc-exporter.nix
     ./mailing-lists.nix
     ./freescout.nix
@@ -16,6 +16,9 @@
 
   # enabled through systemd.network.enable
   services.resolved.enable = false;
+
+  # recursive, caching, validating resolver
+  services.knot-resolver.enable = true;
 
   services.nginx = {
     enable = true;

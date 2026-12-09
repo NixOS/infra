@@ -27,7 +27,7 @@ let
     nativeBuildInputs = [ pkg-config ];
 
     buildInputs = [
-      nixVersions.nix_2_28
+      nixVersions.stable
       nlohmann_json
       boost
     ];

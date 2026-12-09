@@ -46,27 +46,6 @@
       eager-heisenberg = mkNixDarwin "eager-heisenberg" ./profiles/m2.large.nix { };
       kind-lumiere = mkNixDarwin "kind-lumiere" ./profiles/m2.large.nix { };
 
-      # x86_64, 12C, 32GB, 500G (Macstadium)
-      # 12 CPU cores, 32 GB RAM, 500 GB disk
-      nixos-foundation-macstadium-44911305 = mkNixDarwin "mac01.ofborg.org" ./profiles/ofborg-x86_64.nix {
-        system = "x86_64-darwin";
-        extraModules = [
-          { networking.localHostName = "nixos-foundation-macstadium-44911305"; }
-        ];
-      };
-      nixos-foundation-macstadium-44911362 = mkNixDarwin "mac02.ofborg.org" ./profiles/ofborg-x86_64.nix {
-        system = "x86_64-darwin";
-        extraModules = [
-          { networking.localHostName = "nixos-foundation-macstadium-44911362"; }
-        ];
-      };
-      nixos-foundation-macstadium-44911507 = mkNixDarwin "mac03.ofborg.org" ./profiles/ofborg-x86_64.nix {
-        system = "x86_64-darwin";
-        extraModules = [
-          { networking.localHostName = "nixos-foundation-macstadium-44911507"; }
-        ];
-      };
-
       # M1 8C, 16G, 256M (Macstadium)
       nixos-foundation-macstadium-44911207 = mkNixDarwin "mac04.ofborg.org" ./profiles/ofborg-m1.nix {
         extraModules = [

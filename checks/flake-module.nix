@@ -29,11 +29,6 @@
         "nixos-foundation-macstadium-44911207"
         "nixos-foundation-macstadium-44911104"
       ];
-      ofborg-x86_64-darwin = darwin [
-        "nixos-foundation-macstadium-44911305"
-        "nixos-foundation-macstadium-44911362"
-        "nixos-foundation-macstadium-44911507"
-      ];
     };
 
   perSystem =

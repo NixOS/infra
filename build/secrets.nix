@@ -2,7 +2,6 @@ let
   keys = import ../keys.nix;
 
   secrets = with keys.ssh.machines; {
-    alertmanager-matrix-forwarder = [ pluto ];
     alertmanager-oauth2-proxy-env = [ pluto ];
     elasticsearch-exporter-env = [ pluto ];
     fastly-exporter-env = [ pluto ];
@@ -11,6 +10,8 @@ let
     hydra-github-client-secret = [ mimas ];
     hydra-mirror-aws-credentials = [ pluto ];
     hydra-mirror-git-credentials = [ pluto ];
+    matrix-alertmanager-token = [ pluto ];
+    matrix-alertmanager-secret = [ pluto ];
     owncast-admin-password = [ pluto ];
     pluto-backup-secret = [ pluto ];
     pluto-backup-ssh-key = [ pluto ];

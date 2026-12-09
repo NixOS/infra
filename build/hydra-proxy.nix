@@ -13,10 +13,6 @@ let
 in
 
 {
-  imports = [
-    inputs.nixocaine.nixosModules.default
-  ];
-
   networking.firewall.allowedTCPPorts = [
     80
     443
@@ -24,7 +20,8 @@ in
 
   services.iocaine = {
     enable = true;
-    config = {
+    package = pkgs.iocaine;
+    settings = {
       handler.default.config = {
         "ai-robots-txt-path" = "${inputs.ai-robots-txt}/robots.json";
         sources = {
@@ -124,10 +121,6 @@ in
 
     proxyTimeout = "900s";
 
-    appendConfig = ''
-      worker_processes auto;
-    '';
-
     appendHttpConfig = ''
       limit_req_zone $binary_remote_addr zone=hydra-server:8m rate=2r/s;
       limit_req_status 429;
@@ -138,7 +131,7 @@ in
     '';
 
     upstreams = {
-      iocaine.servers."unix:${config.services.iocaine.config.server.default.bind}" = { };
+      iocaine.servers."unix:${config.services.iocaine.settings.server.default.bind}" = { };
       hydra-server.servers."127.0.0.1:3000" = { };
     };
 
@@ -203,7 +196,9 @@ in
       };
 
       locations."/static/" = {
-        alias = "${config.services.hydra-dev.package}/libexec/hydra/root/static/";
+        alias = "${
+          inputs.hydra.packages.${pkgs.stdenv.hostPlatform.system}.hydra-perl
+        }/libexec/hydra/root/static/";
       };
 
       # Live build-log tailing, matching `ws_endpoint` in hydra.nix.

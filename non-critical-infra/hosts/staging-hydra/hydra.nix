@@ -51,7 +51,7 @@ in
   };
 
   # Don't rate-limit the journal.
-  services.journald.rateLimitBurst = 0;
+  services.journald.settings.Journal.RateLimitBurst = 0;
 
   sops.secrets = {
     signing-key = {
