@@ -61,6 +61,9 @@
   ];
   networking.firewall.allowedUDPPorts = [ ];
 
+  services.resolved.enable = false;
+  services.unbound.enable = true;
+
   systemd.network.networks."10-uplink".networkConfig.Address = "2a01:4f9:5a:186c::2";
 
   sops.secrets.storagebox-ssh-key = {
