@@ -35,7 +35,7 @@
 
           routes = [
             {
-              receiver = "#infra-alerts:nixos.org";
+              receiver = "infra-alerts";
               group_wait = "30s";
               match.severity = "warning";
             }
@@ -47,7 +47,7 @@
             name = "ignore";
           }
           {
-            name = "#infra-alerts:nixos.org";
+            name = "infra-alerts";
             webhook_configs = [
               {
                 url = "http://localhost:${toString config.services.matrix-alertmanager.port}/alerts";
@@ -120,7 +120,7 @@
     matrixUser = "@bot:nixos.org";
     matrixRooms = [
       {
-        receivers = [ "#infra-alerts:nixos.org" ];
+        receivers = [ "infra-alerts" ];
         roomId = "!aKmBiCqDfFms9yXUdDVNwc_VIBDYOxnjp-x-UTCYqnA";
       }
     ];
