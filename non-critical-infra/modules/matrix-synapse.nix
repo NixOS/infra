@@ -248,9 +248,6 @@
 
   services.nginx = {
     clientMaxBodySize = config.services.matrix-synapse.settings.max_upload_size;
-    appendConfig = ''
-      worker_processes auto;
-    '';
     eventsConfig = ''
       worker_connections 4096;
     '';

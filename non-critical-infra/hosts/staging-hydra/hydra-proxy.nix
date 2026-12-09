@@ -40,10 +40,6 @@ in
 
     proxyTimeout = "900s";
 
-    appendConfig = ''
-      worker_processes auto;
-    '';
-
     eventsConfig = ''
       worker_connections 1024;
     '';
