@@ -49,4 +49,27 @@
       '';
     };
   };
+
+  sops.secrets."policyserv-setup-bot-env" = {
+    sopsFile = ../secrets/policyserv-setup-bot-env.caliban;
+    format = "binary";
+    restartUnits = [ "policyserv-setup-bot.service" ];
+  };
+
+  services.policyserv-setup-bot = {
+    enable = true;
+    environmentFiles = [
+      # contains credentials and policy
+      config.sops.secrets."policyserv-setup-bot-env".path
+    ];
+    settings = {
+      APPEAL_DIRECTIONS = "To appeal this decision, please contact moderation@nixos.org";
+      HEALTHZ_BIND = "127.0.0.1:8902";
+      HOMESERVER_URL = "https://matrix.nixos.org";
+      POLICYSERV_BASE_URL = "https://msc4284.matrix.nixos.org";
+      POLICYSERV_EVENT_SIGNING_KEY = "pnBcJAVyvvhU/p2RFfSE684MVVTvI85f/3aSdtKd4Yc";
+      POLICYSERV_SERVER_NAME = "msc4282.matrix.nixos.org";
+      SAFETY_TEAM_ROOM_ID = "!FVYzzQlBqfkRoAkFXT:nixos.org";
+    };
+  };
 }
