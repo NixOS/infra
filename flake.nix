@@ -123,7 +123,7 @@
     };
 
     ofborg = {
-      url = "github:NixOS/ofborg/nixos-26.11";
+      url = "github:NixOS/ofborg";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
