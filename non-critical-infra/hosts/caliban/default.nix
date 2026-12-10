@@ -17,6 +17,7 @@
     ../../modules/element-web.nix
     ../../modules/limesurvey.nix
     ../../modules/matrix-synapse.nix
+    ../../modules/maubot.nix
     ../../modules/owncast.nix
     ../../modules/policyserv.nix
     ../../modules/vaultwarden.nix
