@@ -21,7 +21,7 @@
     # > Domain or IP address is not allowed: 127.0.0.2. Whitelist it via APP_REMOTE_HOST_WHITE_LIST .env parameter.
     # I'm guessing this comes from freescout being hosted in the same provider network as the mail server,
     # which is reflected in the DNS lookup result
-    settings.APP_REMOTE_HOST_WHITE_LIST = "umbriel.nixos.org,127.0.0.2";
+    settings.APP_REMOTE_HOST_WHITE_LIST = "umbriel.nixos.org";
 
     databaseSetup = {
       enable = true;
