@@ -64,5 +64,14 @@
           ]
       );
     }
+    {
+      job_name = "matrix-policyserv";
+      scheme = "https";
+      static_configs = [
+        {
+          targets = [ "msc4284.matrix.nixos.org:443" ];
+        }
+      ];
+    }
   ];
 }

@@ -270,10 +270,10 @@
         "unix:/run/matrix-synapse/client2.sock" = { };
       };
       synapse_client3.servers = {
-        "unix:/run/matrix-synapse/client1.sock" = { };
+        "unix:/run/matrix-synapse/client3.sock" = { };
       };
       synapse_client4.servers = {
-        "unix:/run/matrix-synapse/client2.sock" = { };
+        "unix:/run/matrix-synapse/client4.sock" = { };
       };
       synapse_federation_receivers = {
         servers = {
@@ -303,7 +303,7 @@
     appendHttpConfig = ''
       # Updated for 1.159.0
       # https://github.com/element-hq/synapse/blob/develop/docs/workers.md
-      map $request_uri $matrix_backend {
+      map $uri $matrix_backend {
         default synapse_main;
 
         # Event sending requests
