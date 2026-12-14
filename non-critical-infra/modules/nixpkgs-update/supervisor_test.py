@@ -236,8 +236,8 @@ class StorageTestCase(unittest.TestCase):
         self.storage.upsert_fetcher_run("github", 101, True)
         self.storage.enqueue("github", 101, [("alpha", "1.0 1.1")])
 
-        # The versioned candidate already ran updateScript, so a failure does
-        # not immediately re-run the speculative fallback.
+        # Dispatch consumes the fallback even if the versioned job fails
+        # before getting as far as updateScript.
         self.assertEqual(self.storage.dequeue(200), ("alpha", "1.0 1.1"))
         self.storage.finish("alpha", 201, 1)
         self.assertEqual(self.storage.dequeue(202), None)
@@ -246,6 +246,23 @@ class StorageTestCase(unittest.TestCase):
         self.storage.upsert_fetcher_run("updatescript", 300, True)
         self.storage.enqueue("updatescript", 300, [("alpha", "0 1")])
         self.assertEqual(self.storage.dequeue(301), ("alpha", "0 1"))
+
+    def test_stale_release_generation_does_not_hide_fallback(self):
+        self.storage.upsert_fetcher_run("github", 200, True)
+        self.storage.enqueue("github", 200, [("alpha", "1.0 1.2")])
+        self.assertEqual(self.storage.dequeue(201), ("alpha", "1.0 1.2"))
+
+        # A restart can discover an older fetcher file after the newer
+        # entry has already been dispatched. Its row is not eligible.
+        self.storage.upsert_fetcher_run("github", 100, True)
+        self.storage.enqueue("github", 100, [("alpha", "1.0 1.1")])
+        self.storage.upsert_fetcher_run("updatescript", 202, True)
+        self.storage.enqueue("updatescript", 202, [("alpha", "0 1")])
+        self.storage.finish("alpha", 203, 1)
+
+        self.assertEqual(self.storage.dequeue(204), ("alpha", "0 1"))
+        self.storage.finish("alpha", 205, 0)
+        self.assertEqual(self.storage.dequeue(206), None)
 
     def test_multiple_verified_fetchers_do_not_resurrect_fallback(self):
         self.storage.upsert_fetcher_run("updatescript", 100, True)

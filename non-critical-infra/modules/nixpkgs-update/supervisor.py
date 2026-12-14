@@ -442,7 +442,8 @@ class Storage:
         If a non-updatescript fetcher has a verified release candidate
         pending for a package, prefer it to the speculative updatescript
         entry and consume that fallback when the package is dispatched.
-        Workers already invoke updateScript for packages that define it.
+        The versioned job can also run updateScript; if it fails, a later
+        periodic fetcher run can retry the fallback.
 
         Most of the time, if a job for an attribute path was started but
         has not yet finished, any queue entries for that same path will
@@ -469,6 +470,12 @@ class Storage:
                 WHERE verified.`attr_path` = `queue`.`attr_path`
                   AND verified.`is_dequeued` = 0
                   AND source.`name` != 'updatescript'
+                  AND verified.`fetcher_run_started` = (
+                      SELECT max(latest.`fetcher_run_started`)
+                      FROM `queue` AS latest
+                      WHERE latest.`attr_path` = verified.`attr_path`
+                        AND latest.`fetcher_id` = verified.`fetcher_id`
+                  )
             )
             GROUP BY `last_started`, `order_jitter`, `attr_path`, `fetcher_id`
             HAVING `is_dequeued` = 0
@@ -496,7 +503,7 @@ class Storage:
                 """,
                 (fetcher_id, attr_path),
             )
-            # A verified release candidate runs updateScript too, when present.
+            # A verified release candidate can run updateScript too.
             # Do not spend another worker slot on its speculative fallback.
             cur.execute(
                 """
