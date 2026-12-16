@@ -11,8 +11,8 @@ echo "::endgroup::"
 
 echo "::group::Checking for changes"
 if git diff --quiet; then
-  echo "No formatting changes needed"
-  exit 0
+	echo "No formatting changes needed"
+	exit 0
 fi
 echo "::endgroup::"
 
