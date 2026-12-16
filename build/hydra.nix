@@ -78,19 +78,18 @@ in
 
   services.hydra-dev = {
     enable = true;
-    logo = ./hydra-logo.png;
-    hydraURL = "https://hydra.nixos.org";
-    notificationSender = "hydra@${config.networking.fqdn}";
-    useSubstitutes = false;
     settings = {
       # Database
       max_db_connections = 350;
 
       # Web
+      base_uri = "https://hydra.nixos.org";
+      hydra_logo = ./hydra-logo.png;
       max_servers = lib.mkForce 30; # hydra presets in config section
 
       # Policy
       max_unsupported_time = 86400;
+      use-substitutes = false;
 
       # Binary cache
       store_uri = [
