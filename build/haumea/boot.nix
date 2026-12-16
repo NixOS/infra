@@ -5,7 +5,7 @@
       "/dev/nvme1n1"
     ];
     copyKernels = true;
-    configurationLimit = 5; # 230 MB /boot capacity
+    configurationLimit = 3; # 230 MB /boot capacity
   };
   boot.initrd.availableKernelModules = [
     "ahci"
