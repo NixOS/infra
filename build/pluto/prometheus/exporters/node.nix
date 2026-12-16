@@ -33,6 +33,7 @@
               "nixpkgs-update.nixos.org:9100"
               "he1.wiki.nixos.org:9100"
               "tracker.security.nixos.org:9100"
+              "tracker-staging.security.nixos.org:9100"
               "makemake.ngi.nixos.org:9100"
             ];
           }
