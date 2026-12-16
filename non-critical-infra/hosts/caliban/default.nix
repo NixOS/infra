@@ -17,7 +17,9 @@
     ../../modules/element-web.nix
     ../../modules/limesurvey.nix
     ../../modules/matrix-synapse.nix
+    ../../modules/maubot.nix
     ../../modules/owncast.nix
+    ../../modules/policyserv.nix
     ../../modules/vaultwarden.nix
     ../../modules/docuseal.nix
     ./nixpkgs-swh.nix
@@ -59,6 +61,9 @@
     443
   ];
   networking.firewall.allowedUDPPorts = [ ];
+
+  services.resolved.enable = false;
+  services.unbound.enable = true;
 
   systemd.network.networks."10-uplink".networkConfig.Address = "2a01:4f9:5a:186c::2";
 
