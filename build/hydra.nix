@@ -33,6 +33,21 @@ in
     };
   };
 
+  # Create temporary directory for the NAR cache
+  systemd.tmpfiles.settings."hydra" = {
+    "/var/cache/hydra".d = {
+      mode = "0755";
+      user = "hydra";
+      group = "hydra";
+    };
+    ${narCache}.d = {
+      mode = "0775";
+      user = "hydra";
+      group = "hydra";
+      age = "1d";
+    };
+  };
+
   systemd.services.hydra-prune-build-logs = {
     description = "Clean up old build logs";
     startAt = "weekly";
@@ -61,149 +76,76 @@ in
     group = "hydra";
   };
 
-  services.hydra-dev.enable = true;
-  services.hydra-dev.logo = ./hydra-logo.png;
-  services.hydra-dev.hydraURL = "https://hydra.nixos.org";
-  services.hydra-dev.notificationSender = "edolstra@gmail.com";
-  services.hydra-dev.smtpHost = "localhost";
-  services.hydra-dev.useSubstitutes = false;
-  services.hydra-dev.extraConfig = ''
-    max_servers 30
+  services.hydra-dev = {
+    enable = true;
+    logo = ./hydra-logo.png;
+    hydraURL = "https://hydra.nixos.org";
+    notificationSender = "hydra@${config.networking.fqdn}";
+    useSubstitutes = false;
+    settings = {
+      # Database
+      max_db_connections = 350;
 
-    github_client_id = Ov23liat892hkVARixsT
-    github_client_secret_file = ${config.age.secrets.hydra-github-client-secret.path}
+      # Web
+      max_servers = lib.mkForce 30; # hydra presets in config section
 
-    store_uri = s3://nix-cache?secret-key=/var/lib/hydra/queue-runner/keys/cache.nixos.org-1/secret&write-nar-listing=1&compression=zstd&ls-compression=zstd&log-compression=zstd&index-debug-info=true
-    server_store_uri = https://cache.nixos.org?local-nar-cache=${narCache}
-    binary_cache_public_uri = https://cache.nixos.org
+      # Policy
+      max_unsupported_time = 86400;
 
-    <Plugin::Session>
-      cache_size = 32m
-    </Plugin::Session>
+      # Binary cache
+      store_uri = [
+        "s3://nix-cache?${
+          lib.concatStringsSep "&" [
+            "secret-key=/var/lib/hydra/queue-runner/keys/cache.nixos.org-1/secret"
+            "write-nar-listing=1"
+            "compression=zstd"
+            "compression-level=19"
+            "ls-compression=zstd"
+            "log-compression=zstd"
+            "index-debug-info=true"
+          ]
+        }"
+      ];
+      server_store_uri = "https://cache.nixos.org?local-nar-cache=${narCache}";
+      binary_cache_public_uri = "https://cache.nixos.org";
 
-    # patchelf:master:3
-    xxx-jobset-repeats = nixos:reproducibility:1
+      # Queue Runner
+      queue_runner_endpoint = "http://${config.services.hydra-queue-runner-dev.rest.address}:${toString config.services.hydra-queue-runner-dev.rest.port}";
 
-    upload_logs_to_binary_cache = true
-    compress_build_logs = false  # conflicts with upload_logs_to_binary_cache
+      # Logging
+      log_prefix = "https://cache.nixos.org/";
+      upload_logs_to_binary_cache = true;
+      compress_build_logs = false; # conflicts with upload_logs_to_binary_cache
+      ws_endpoint = "wss://hydra.nixos.org/ws";
 
-    log_prefix = https://cache.nixos.org/
+      # Plugins
+      plugins.session.cache_size = "32m";
 
-    # Live log tailing. The path is proxied to `hydra-ws-dev` by nginx in
-    # hydra-proxy.nix; the server ignores it and upgrades any request.
-    ws_endpoint = wss://hydra.nixos.org/ws
+      # Login with GitHub App
+      github_client_id = "Ov23liat892hkVARixsT";
+      github_client_secret_file = config.age.secrets.hydra-github-client-secret.path;
 
-    queue_runner_endpoint = http://${config.services.hydra-queue-runner-dev.rest.address}:${toString config.services.hydra-queue-runner-dev.rest.port}
+    };
+  };
 
-    # increase the number of active compress slots (CPU is 48*2 on mimas)
-    max_local_worker_threads = 144
-
-    max_unsupported_time = 86400
-
-    allow_import_from_derivation = false
-
-    max_db_connections = 350
-
-    <hydra_notify>
-      <prometheus>
-        listen_address = 0.0.0.0
-        port = 9199
-      </prometheus>
-    </hydra_notify>
-  '';
-
+  # https://github.com/NixOS/hydra/blob/master/nixos-modules/evaluator-module.nix
   services.hydra-evaluator-dev.settings = {
+    # policy
+    allow_import_from_derivation = false;
+    allow_unrestricted_eval = false;
+
+    # resources
     max_concurrent_evals = 1;
     evaluator_workers = 16;
     evaluator_max_memory_size = 4096;
   };
 
+  # https://github.com/NixOS/hydra/blob/master/nixos-modules/ws-server-module.nix
   services.hydra-ws-dev = {
     enable = true;
     settings.maxDbConnections = 128;
   };
 
-  systemd.tmpfiles.rules = [
-    "d /var/cache/hydra 0755 hydra hydra -  -"
-    "d ${narCache}      0775 hydra hydra 1d -"
-  ];
-
-  # wait for the network before starting hydra, since we require a network
-  # connection to the remote postgresql database
-  systemd.services.hydra-init = {
-    wants = [
-      "network-online.target"
-    ];
-    after = [
-      "network-online.target"
-    ];
-  };
-
   # eats memory as if it was free
-  systemd.services.hydra-notify.enable = false;
-
-  # replaced by hydra-queue-runner-dev
-  systemd.services.hydra-queue-runner = {
-    enable = false;
-    # restarting the scheduler is very expensive
-    restartIfChanged = false;
-    serviceConfig = {
-      ManagedOOMPreference = "avoid";
-      LimitNOFILE = 65535;
-    };
-  };
-
-  programs.ssh.hostKeyAlgorithms = [
-    "rsa-sha2-512-cert-v01@openssh.com"
-    "ssh-ed25519"
-    "ssh-rsa"
-    "ecdsa-sha2-nistp256"
-  ];
-  programs.ssh.extraConfig = lib.mkAfter ''
-    ServerAliveInterval 120
-    TCPKeepAlive yes
-  '';
-
-  # These IPs and SSH public keys are specifically provisioned for Hydra
-  services.openssh.knownHosts = {
-    # x86_64-linux at Hetzner
-    "elated-minsky.builder.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIvrJpd3aynfPVGGG/s7MtRFz/S6M4dtqvqKI3Da7O7+";
-    "sleepy-brown.builder.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOh4/3m7o6H3J5QG711aJdlSUVvlC8yW6KoqAES3Fy6I";
-    # aarch64-linux at Hetzner
-    "goofy-hopcroft.builder.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICTJEi+nQNd7hzNYN3cLBK/0JCkmwmyC1I+b5nMI7+dd";
-    "hopeful-rivest.builder.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBgjwpQaNAWdEdnk1YG7JWThM4xQdKNJ3h3arhF7+iFm";
-
-    # M1 Macs at Hetzner
-    "intense-heron.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICeSgOe/cr1yVAJOl30t3AZOLtvzeQa5rnrHGceKeBue";
-    "sweeping-filly.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE6b/coXQEcFZW1eG4zFyCMCF0mZFahqmadz6Gk9DWMF";
-    "maximum-snail.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEs+fK4hH8UKo+Pa7u1VYltkMufBHHH5uC93RQ2S6Xy9";
-    "growing-jennet.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAQGthkSSOnhxrIUCMlRQz8FOo5Y5Nk9f9WnVLNeRJpm";
-    "enormous-catfish.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMlg7NXxeG5L3s0YqSQIsqVG0MTyvyWDHUyYEfFPazLe";
-
-    # M1 Macs at Flying Circus
-    "norwegian-blue.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDQ6Cjvoq5VBYfXl6ZV/ijQ1q4UxbWRYYfkXe0rzmJjf";
-
-    # M2 Macs at Oakhost
-    "kind-lumiere.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFoqn1AAcOqtG65milpBtWVXP5VcBmTUSMGNfJzPwW8Q";
-    "eager-heisenberg.mac.nixos.org".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBp9NStfEPu7HdeK8f2KEnynyirjG9BUk+6w2SgJtQyS";
-
-    # vcunat
-    "t2a.cunat.cz".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIu3itg4hn5e4KrnyoreAUN3RIbAcvqc7yWx5i6EWqAu";
-    "t4b.cunat.cz".publicKey =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC/jE8c0lkc/DlK3R7A+zBr6j/lfEQrhqSD/YOEVs8za";
-  };
-
+  services.hydra-notify-dev.enable = false;
 }
