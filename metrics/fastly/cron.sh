@@ -16,8 +16,8 @@ echo "Ingesting [$from_date_incl, $to_date_incl)."
 marker="$HOME/weeks-done/$prev_week"
 
 if [[ -e $marker ]]; then
-  echo "Already done!"
-  exit 0
+	echo "Already done!"
+	exit 0
 fi
 
 mkdir -p "$(dirname "$marker")"

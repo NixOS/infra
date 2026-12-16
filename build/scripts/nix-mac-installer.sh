@@ -3,14 +3,14 @@
 set -e
 
 if [[ $(id -u) != 0 ]]; then
-  echo "$0: please run this script as root"
-  exit 1
+	echo "$0: please run this script as root"
+	exit 1
 fi
 
 export HOME=/var/root
 
 if ! dscl . read /Groups/nixbld >/dev/null 2>&1; then
-  dseditgroup -o create nixbld -q
+	dseditgroup -o create nixbld -q
 fi
 
 gid=$(dscl . -read /Groups/nixbld | awk '($1 == "PrimaryGroupID:") {print $2 }')
@@ -18,16 +18,16 @@ gid=$(dscl . -read /Groups/nixbld | awk '($1 == "PrimaryGroupID:") {print $2 }')
 echo "created nixbld group with gid $gid"
 
 for i in $(seq 1 10); do
-  user=/Users/nixbld$i
-  uid="$((30000 + i))"
-  dscl . -create "$user"
-  dscl . -create "$user" RealName "Nix build user $i"
-  dscl . -create "$user" PrimaryGroupID "$gid"
-  dscl . -create "$user" UserShell /usr/bin/false
-  dscl . -create "$user" NFSHomeDirectory /var/empty
-  dscl . -create "$user" UniqueID "$uid"
-  dseditgroup -o edit -a "nixbld$i" -t user nixbld
-  echo "created nixbld$i user with uid $uid"
+	user=/Users/nixbld$i
+	uid="$((30000 + i))"
+	dscl . -create "$user"
+	dscl . -create "$user" RealName "Nix build user $i"
+	dscl . -create "$user" PrimaryGroupID "$gid"
+	dscl . -create "$user" UserShell /usr/bin/false
+	dscl . -create "$user" NFSHomeDirectory /var/empty
+	dscl . -create "$user" UniqueID "$uid"
+	dseditgroup -o edit -a "nixbld$i" -t user nixbld
+	echo "created nixbld$i user with uid $uid"
 done
 
 curl https://nixos.org/nix/install | sh
