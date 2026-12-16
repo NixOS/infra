@@ -127,7 +127,7 @@ D("nixos.org",
 	A("sweeping-filly.mac", "142.132.141.35"),
 	AAAA("sweeping-filly.mac", "2a01:4f8:261:1351::1"),
 
-	AAAA("norwegian-blue.mac", "2a06:3a80:0:41::9"),
+	AAAA("norwegian-blue.mac", "2a06:3a80:400:802:6f:96f4:938b:739"),
 
 	// hydra staging area
 	A("staging-hydra", "130.236.254.207"),
