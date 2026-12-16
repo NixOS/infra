@@ -97,30 +97,35 @@ D("nixos.org",
 
 	// hydra builfarm
 	AAAA("eager-heisenberg.mac", "2a01:4f8:d1:a027::2"),
-	A("elated-minsky.builder", "167.235.95.99"),
 
+	A("elated-minsky.builder", "167.235.95.99"),
 	AAAA("elated-minsky.builder", "2a01:4f8:2220:1b03::1"),
 
 	A("enormous-catfish.mac", "142.132.140.199"),
+	AAAA("enormous-catfish.mac", "2a01:4f8:261:1305::1"),
 
 	A("goofy-hopcroft.builder", "135.181.225.104"),
 	AAAA("goofy-hopcroft.builder", "2a01:4f9:3071:2d8b::1"),
 
 	A("growing-jennet.mac", "23.88.76.75"),
+	AAAA("growing-jennet.mac", "2a01:4f8:272:60c0::1"),
 
 	A("hopeful-rivest.builder", "135.181.230.86"),
 	AAAA("hopeful-rivest.builder", "2a01:4f9:3080:388f::1"),
 
 	A("intense-heron.mac", "23.88.75.215"),
+	AAAA("intense-heron.mac", "2a01:4f8:272:6053::1"),
 
 	AAAA("kind-lumiere.mac", "2a09:9340:808:60a::1"),
 
 	A("maximum-snail.mac", "23.88.76.161"),
+	AAAA("maximum-snail.mac", "2a01:4f8:272:6116::1"),
 
 	A("sleepy-brown.builder", "162.55.130.51"),
 	AAAA("sleepy-brown.builder", "2a01:4f8:271:5c14::1"),
 
 	A("sweeping-filly.mac", "142.132.141.35"),
+	AAAA("sweeping-filly.mac", "2a01:4f8:261:1351::1"),
 
 	AAAA("norwegian-blue.mac", "2a06:3a80:0:41::9"),
 
