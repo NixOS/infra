@@ -197,8 +197,8 @@ in
 
       locations."/static/" = {
         alias = "${
-          inputs.hydra.packages.${pkgs.stdenv.hostPlatform.system}.hydra-perl
-        }/libexec/hydra/root/static/";
+          inputs.hydra.packages.${pkgs.stdenv.hostPlatform.system}.hydra-static
+        }/share/hydra/static/";
       };
 
       # Live build-log tailing, matching `ws_endpoint` in hydra.nix.
