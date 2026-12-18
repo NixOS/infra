@@ -127,7 +127,16 @@ D("nixos.org",
 	A("sweeping-filly.mac", "142.132.141.35"),
 	AAAA("sweeping-filly.mac", "2a01:4f8:261:1351::1"),
 
+	// flying circus hosted
+
+	// m1
 	AAAA("norwegian-blue.mac", "2a06:3a80:400:802:6f:96f4:938b:739"),
+
+	// m5 pro
+	AAAA("unladen-swallow.mac", "2a06:3a80:400:802:79:db1e:f21a:43ef"),
+	AAAA("dead-parrot.mac", "2a06:3a80:400:802:1019:5f0f:a628:f793"),
+	AAAA("crunchy-frog", "2a06:3a80:400:802:100f:61ab:2676:3b8"),
+	AAAA("venezualan-beaver", "2a06:3a80:400:802:1057:ccd1:ea96:3e73"),
 
 	// hydra staging area
 	A("staging-hydra", "130.236.254.207"),
