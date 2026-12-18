@@ -278,12 +278,18 @@ if ($bucketReleases && $bucketReleases->head_key("$releasePrefix")) {
     # nixexprs.tar.{xz,zst}. Also maintain the debug info repository at
     # https://cache.nixos.org/debuginfo.
     if ($channelName =~ /nixos/ && -e "$tmpDir/store-paths") {
-        # Unpack nixpkgs from tarball.
+        # Unpack nixpkgs from tarball. Keep the uncompressed tarball around
+        # so that we can append to it.
+        run("zstd",
+            "--decompress",
+            "--force",
+            "$tmpDir/nixexprs.tar.zst",
+            "-o", "$tmpDir/nixexprs.tar"
+        );
         File::Path::make_path("$tmpDir/unpack");
         run("tar",
             "--extract",
-            "--file", "$tmpDir/nixexprs.tar.zst",
-            "--zstd",
+            "--file", "$tmpDir/nixexprs.tar",
             "--directory", "$tmpDir/unpack"
         );
         my $exprDir = glob("$tmpDir/unpack/*");
@@ -309,33 +315,21 @@ if ($bucketReleases && $bucketReleases->head_key("$releasePrefix")) {
             "$exprDir/debug.sqlite"
         );
 
-        # Repack tarballs with the generated artifacts.
+        # Avoid repacking the entire tree, as the nixpkgs tarball is sorted
+        # to improve compression.
         run("tar",
-            "--create",
-            "--file=$tmpDir/nixexprs.tar.xz",
-            "--xz",
+            "--append",
+            "--file=$tmpDir/nixexprs.tar",
             "--format=gnu",
-            "--sort=name",
             "--owner=0",
             "--group=0",
             "--mtime=\@315532800", # matches SOURCE_DATE_EPOCH from stdenv
             "--numeric-owner",
             "--directory=$tmpDir/unpack",
-            basename($exprDir)
+            basename($exprDir) . "/programs.sqlite"
         );
-        run("tar",
-            "--create",
-            "--file=$tmpDir/nixexprs.tar.zst",
-            "--use-compress-program=zstd -19 -T0",
-            "--format=gnu",
-            "--sort=name",
-            "--owner=0",
-            "--group=0",
-            "--mtime=\@315532800", # matches SOURCE_DATE_EPOCH from stdenv
-            "--numeric-owner",
-            "--directory=$tmpDir/unpack",
-            basename($exprDir)
-        );
+        run("xz", "--keep", "$tmpDir/nixexprs.tar");
+        run("zstd", "-19", "-T0", "--rm", "$tmpDir/nixexprs.tar");
 
         # Clean up.
         run("rm",
