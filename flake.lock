@@ -360,11 +360,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797458058,
-        "narHash": "sha256-hGNK7qvb2dC+8QpAHXJfJbFH0vE7FFwteQ3bdZ0SZCk=",
+        "lastModified": 1797591843,
+        "narHash": "sha256-w0NTJBBxq/0udPInCI2llSgOC/97We9kkHmUnBRx4lM=",
         "owner": "NixOS",
         "repo": "hydra",
-        "rev": "9d95a7524f8ee9dde8857bfe1aa5f112701e9b71",
+        "rev": "d6bc72a62dea0940d05192bca2dc74591046b847",
         "type": "github"
       },
       "original": {
