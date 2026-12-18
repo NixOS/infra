@@ -44,6 +44,14 @@ let
     ];
 
     # macs/
+    crunchy-frog-queue-runner-token = [
+      mimas
+      crunchy-frog
+    ];
+    dead-parrot-queue-runner-token = [
+      mimas
+      dead-parrot
+    ];
     eager-heisenberg-queue-runner-token = [
       mimas
       eager-heisenberg
@@ -75,6 +83,14 @@ let
     sweeping-filly-queue-runner-token = [
       mimas
       sweeping-filly
+    ];
+    unladen-swallow-queue-runner-token = [
+      mimas
+      unladen-swallow
+    ];
+    venezuelan-beaver-queue-runner-token = [
+      mimas
+      venezuelan-beaver
     ];
   };
 

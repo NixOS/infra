@@ -17,6 +17,10 @@ update root@sweeping-filly.mac.nixos.org
 update root@eager-heisenberg.mac.nixos.org
 update root@kind-lumiere.mac.nixos.org
 update root@norwegian-blue.mac.nixos.org
+update root@crunchy-frog.mac.nixos.org
+update root@dead-parrot.mac.nixos.org
+update root@unladen-swallow.mac.nixos.org
+update root@venezuelan-beaver.mac.nixos.org
 # ofborg (MacStadium)
 update root@mac04.ofborg.org
 update root@mac05.ofborg.org
