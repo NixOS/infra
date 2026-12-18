@@ -6,6 +6,8 @@
 
 let
   machines = [
+    "crunchy-frog"
+    "dead-parrot"
     "eager-heisenberg"
     "elated-minsky"
     "enormous-catfish"
@@ -18,6 +20,8 @@ let
     "norwegian-blue"
     "sleepy-brown"
     "sweeping-filly"
+    "unladen-swallow"
+    "venezuelan-beaver"
   ];
 in
 {

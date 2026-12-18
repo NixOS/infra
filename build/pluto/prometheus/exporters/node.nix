@@ -42,6 +42,10 @@
             targets = [
               # flying circus
               "norwegian-blue.mac.nixos.org:9100"
+              "crunchy-frog.mac.nixos.org:9100"
+              "dead-parrot.mac.nixos.org:9100"
+              "unladen-swallow.mac.nixos.org:9100"
+              "venezuelan-beaver.mac.nixos.org:9100"
               # hetzner
               "intense-heron.mac.nixos.org:9100"
               "sweeping-filly.mac.nixos.org:9100"

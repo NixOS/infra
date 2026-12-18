@@ -75,6 +75,7 @@ in
         buildInputs = [
           inputs'.agenix.packages.agenix
           inputs'.colmena.packages.colmena
+          pkgs.age-plugin-yubikey
         ];
       };
     };

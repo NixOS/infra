@@ -63,5 +63,11 @@
           }
         ];
       };
+
+      # M5, 18C, 48G, 512G (Flying Circus)
+      crunchy-frog = mkNixDarwin "crunchy-frog" ./profiles/m5.nix { };
+      dead-parrot = mkNixDarwin "dead-parrot" ./profiles/m5.nix { };
+      unladen-swallow = mkNixDarwin "unladen-swallow" ./profiles/m5.nix { };
+      venezuelan-beaver = mkNixDarwin "venezuelan-beaver" ./profiles/m5.nix { };
     };
 }

@@ -74,6 +74,8 @@ rec {
       sleepy-brown = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOh4/3m7o6H3J5QG711aJdlSUVvlC8yW6KoqAES3Fy6I";
 
       # macs/
+      crunchy-frog = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKO8RId1XcNJZDZSikmuTAkTHo20RqFMckSj8yIOuXyv";
+      dead-parrot = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKpO914bSdgtSEmSuTSoCyay9+Aceae0dkxhhMTeEruP";
       eager-heisenberg = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBp9NStfEPu7HdeK8f2KEnynyirjG9BUk+6w2SgJtQyS";
       enormous-catfish = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMlg7NXxeG5L3s0YqSQIsqVG0MTyvyWDHUyYEfFPazLe";
       growing-jennet = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAQGthkSSOnhxrIUCMlRQz8FOo5Y5Nk9f9WnVLNeRJpm";
@@ -82,6 +84,8 @@ rec {
       maximum-snail = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEs+fK4hH8UKo+Pa7u1VYltkMufBHHH5uC93RQ2S6Xy9";
       norwegian-blue = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDQ6Cjvoq5VBYfXl6ZV/ijQ1q4UxbWRYYfkXe0rzmJjf";
       sweeping-filly = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE6b/coXQEcFZW1eG4zFyCMCF0mZFahqmadz6Gk9DWMF";
+      unladen-swallow = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHelrNucp2wPJzt63o/1520M+maSYBpNAV+GRbD6+WoE";
+      venezuelan-beaver = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0xyregH4i7lPSWO8vEPMY4VHQXTTOuptHHMGF/Mcra";
     };
   };
 }
