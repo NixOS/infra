@@ -23,7 +23,7 @@
     queueRunnerAddr = "https://queue-runner.hydra.nixos.org";
     authorizationFile = config.age.secrets."queue-runner-token".path;
     settings = {
-      maxJobs = if lib.elem "big-parallel" (config.nix.settings.system-features or [ ]) then 2 else 4;
+      maxJobs = config.nix.settings.max-jobs;
       # Required for presigned uploads: builders fetch dependencies via
       # substitution and upload results to s3 directly.
       useSubstitutes = true;
