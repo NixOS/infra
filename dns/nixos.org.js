@@ -207,8 +207,8 @@ D("nixos.org",
 	// ngi git-pages
 	TXT("_git-pages-challenge.dev.ngi", "2a8644def04db7c934ba3b62e9d00280136a149f5dc5cd4817da5782ce1e398a"),
 
-	A("tracker-staging.security", "188.245.41.195", TTL(300)),
-	AAAA("tracker-staging.security", "2a01:4f8:1c1b:b87b::1", TTL(300)),
+	A("tracker-staging.security", "65.21.200.158", TTL(300)),
+	AAAA("tracker-staging.security", "2a01:4f9:3b:220e:1::11", TTL(300)),
 
 	A("tracker.security", "91.99.31.214", TTL(300)),
 	AAAA("tracker.security", "2a01:4f8:1c1b:6921::1", TTL(300)),
