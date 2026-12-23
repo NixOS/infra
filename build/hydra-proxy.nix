@@ -60,12 +60,11 @@ in
         unwanted-visitors =
           # broad version ranges
           (genAgentRange "Android" 2 12 " " ".")
-          ++ (genAgentRange "Chrome" 1 139 "/" ".")
-          ++ (genAgentRange "Chrome" 141 148 "/" ".")
-          ++ (genAgentRange "CriOS" 1 142 "/" ".")
-          ++ (genAgentRange "Firefox" 1 139 "/" ".")
-          ++ (genAgentRange "Firefox" 141 150 "/" ".")
-          ++ (genAgentRange "FxiOS" 1 150 "/" ".")
+          ++ (genAgentRange "Chrome" 1 157 "/" ".")
+          ++ (genAgentRange "CriOS" 1 157 "/" ".")
+          ++ (genAgentRange "Firefox" 1 152 "/" ".")
+          ++ (genAgentRange "Firefox" 154 160 "/" ".")
+          ++ (genAgentRange "FxiOS" 1 160 "/" ".")
           ++ (genAgentRange "iPhone OS" 1 14 " " "_")
           ++ (genAgentRange "Windows NT" 4 7 " " "")
           ++ (genAgentRange "Mac OS X 10." 5 14 "" "")
