@@ -9,6 +9,7 @@ function run-nixpkgs-update {
 	exit_code=0
 	set -x
 	timeout 6h "${NIXPKGS_UPDATE_BIN}" update-batch --pr --outpaths --nixpkgs-review \
+		--attrpath \
 		--nixpkgs-review-opt 'extra-nixpkgs-config={ allowBroken = false; }' \
 		--nixpkgs-review-opt num-eval-workers=3 \
 		--nixpkgs-review-opt max-memory-size=4096 \
