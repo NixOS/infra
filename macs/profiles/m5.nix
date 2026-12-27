@@ -11,7 +11,7 @@
     system-features = [ "big-parallel" ];
   };
 
-  services.hydra-queue-builder-dev.settings.load1Threshold = 18;
+  services.hydra-queue-builder-dev.settings.load1Threshold = 18.0;
 
   services.fast-nix-gc.ensureFree = "200G"; # per hour
 }
