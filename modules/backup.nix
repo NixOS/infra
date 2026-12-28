@@ -27,7 +27,7 @@ in
     with types;
     {
       enable = mkEnableOption "Backups" // {
-        enable = true;
+        default = true;
       };
 
       user = mkOption {
