@@ -26,7 +26,7 @@ let
         # Hardcoded in channel scripts.
         dir=/home/hydra-mirror/nixpkgs-channels
 
-        export GIT_SSH_COMMAND="ssh -i $CREDENTIALS_DIRECTORY/hydra-mirror-git-credentials -o IdentitiesOnly=yes"
+        export GIT_SSH_COMMAND="${lib.getExe' pkgs.openssh "ssh"} -i $CREDENTIALS_DIRECTORY/hydra-mirror-git-credentials -o IdentitiesOnly=yes"
         if ! [[ -e $dir ]]; then
           git clone --bare git@github.com:NixOS/nixpkgs.git $dir
         fi

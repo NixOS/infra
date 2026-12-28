@@ -87,7 +87,6 @@ D("nixos.org",
 
 	A("pluto", "37.27.99.100"),
 	AAAA("pluto", "2a01:4f9:3070:15e0::1"),
-	CNAME("monitoring", "pluto"),
 
 	A("titan", "159.69.62.224"),
 	AAAA("titan", "2a01:4f8:231:e53::1"),
