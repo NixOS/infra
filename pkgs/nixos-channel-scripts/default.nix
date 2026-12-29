@@ -61,6 +61,7 @@ stdenv.mkDerivation {
     ListMoreUtils
     DBDSQLite
     NetAmazonS3
+    StringShellQuote
   ];
 
   buildCommand = ''

@@ -14,6 +14,7 @@ use LWP::UserAgent;
 use List::MoreUtils qw(uniq);
 use Net::Amazon::S3;
 use POSIX qw(strftime);
+use String::ShellQuote qw(shell_quote);
 
 # Runs the given command, printing the (unescaped) command.
 # This command continues on failure.
@@ -212,7 +213,12 @@ if ($bucketReleases && $bucketReleases->head_key("$releasePrefix")) {
         if (! -e $dstFile) {
             print STDERR "downloading $srcFile to $dstFile...\n";
             write_file("$dstFile.sha256", "$sha256_expected  $dstName");
-            runAllowFailure("NIX_REMOTE=s3://nix-cache nix --experimental-features nix-command store cat '$srcFile' > '$dstFile.tmp'") == 0
+            my $cmd =
+                'NIX_REMOTE=s3://nix-cache nix --experimental-features nix-command store cat '
+                . shell_quote($srcFile)
+                . ' > '
+                . shell_quote("${dstFile}.tmp");
+            runAllowFailure($cmd) == 0
                 or die "unable to fetch $srcFile\n";
             rename("$dstFile.tmp", $dstFile) or die;
         }
