@@ -544,7 +544,7 @@
         "narHash": "sha256-jszlGEYwGOoq8h7ST7sxVVOlpPLNxDCpd2lkE42lwLk=",
         "rev": "0f5b65be7c303103049a2807c10eeaea380fa8ff",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11.3862.0f5b65be7c30/nixexprs.tar.zst?lastModified=1798479576&rev=0f5b65be7c303103049a2807c10eeaea380fa8ff"
+        "url": "https://releases.nixos.org/nixos/26.11-small/nixos-26.11.3862.0f5b65be7c30/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -557,7 +557,7 @@
         "narHash": "sha256-e3HIBUtbTBA4epG/wUBKAoVCzdIzvmFubpwQQCWpMSo=",
         "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1133348.c0e0185d28c3/nixexprs.tar.zst?lastModified=1798433153&rev=c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684"
+        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1133348.c0e0185d28c3/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -590,7 +590,7 @@
         "narHash": "sha256-vGNGzapoFGhZDRid1KTKmeEmF7hCJL5MJhdQAcIKrQY=",
         "rev": "f4b8fa8a823ecf1d03837dc35ddc407cd65b441e",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1153658.f4b8fa8a823e/nixexprs.tar.zst?lastModified=1798438598&rev=f4b8fa8a823ecf1d03837dc35ddc407cd65b441e"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1153658.f4b8fa8a823e/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
