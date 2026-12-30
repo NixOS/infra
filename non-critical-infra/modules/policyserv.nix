@@ -43,8 +43,8 @@
     locations."/metrics" = {
       proxyPass = "http://${config.services.policyserv.settings.PS_HTTP_METRICS_BIND}";
       extraConfig = ''
-        allow 37.27.99.100;
-        allow 2a01:4f9:3070:15e0::1;
+        allow 159.69.62.224;
+        allow 2a01:4f8:231:e53::1;
         deny all;
       '';
     };
