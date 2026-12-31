@@ -239,41 +239,13 @@ if ($bucketReleases && $bucketReleases->head_key("$releasePrefix")) {
         downloadFile("nixpkgs.tarball", "packages.json.br", "json-br");
         downloadFile("nixos.options", "options.json.br", "json-br");
 
-        # Minimal installer ISOs were dropped from the small channel
-        if ($channelName !~ /-small/ ||
-            $channelName =~ /nixos-2([0123]\...|4\.05)-small/) {
+        # These jobs are not present on small channels
+        if ($channelName !~ /-small/) {
             downloadFile("nixos.iso_minimal.aarch64-linux");
             downloadFile("nixos.iso_minimal.x86_64-linux");
+            downloadFile("nixos.iso_graphical.aarch64-linux");
+            downloadFile("nixos.iso_graphical.x86_64-linux");
         }
-
-        # All of these jobs are not present in small channels
-        if ($channelName !~ /-small/) {
-            # These jobs were combined into a single job
-            if ($channelName =~ /nixos-2[01234]/) {
-                if ($channelName =~ /nixos-2[0123]/) {
-                    downloadFile("nixos.iso_plasma5.aarch64-linux");
-                    downloadFile("nixos.iso_plasma5.x86_64-linux");
-                } else {
-                    downloadFile("nixos.iso_plasma6.aarch64-linux");
-                    downloadFile("nixos.iso_plasma6.x86_64-linux");
-                }
-
-                downloadFile("nixos.iso_gnome.aarch64-linux");
-                downloadFile("nixos.iso_gnome.x86_64-linux");
-            } else {
-                downloadFile("nixos.iso_graphical.aarch64-linux");
-                downloadFile("nixos.iso_graphical.x86_64-linux");
-            }
-
-            if ($channelName =~ /nixos-2[0123]/) { # i686 dropped for > 23.11
-                downloadFile("nixos.iso_minimal.i686-linux");
-            }
-
-            if ($channelName =~ /nixos-2([0123]\...|4\.05)/) {
-                downloadFile("nixos.ova.x86_64-linux");
-            }
-        }
-
     } else {
         downloadFile("tarball", "nixexprs.tar.xz", "source-dist", '\.tar\.xz$');
         downloadFile("tarball", "nixexprs.tar.zst", "source-dist", '\.tar\.zst$');
@@ -446,22 +418,10 @@ if ($channelName =~ /nixos/) {
     redirect("$channelName/options.json.br", "$releasePrefix/options.json.br");
 
     # Redirects for latest images.
-    for my $arch ("x86_64-linux", "i686-linux", "aarch64-linux") {
-        # i686 dropped for > 23.11
-        next if $arch eq "i686-linux" && $channelName !~ /nixos-2[0123]/;
-
-        for my $artifact ("nixos-graphical",
-                          "nixos-plasma5",
-                          "nixos-plasma6",
-                          "nixos-gnome",
-                          "nixos-minimal",
-            )
-        {
+    for my $arch ("aarch64-linux", "x86_64-linux") {
+        for my $artifact ("nixos-graphical", "nixos-minimal") {
             redirect("$channelName/latest-$artifact-$arch.iso", "$releasePrefix/$artifact-$releaseVersion-$arch.iso");
             redirect("$channelName/latest-$artifact-$arch.iso.sha256", "$releasePrefix/$artifact-$releaseVersion-$arch.iso.sha256");
         }
-
-        redirect("$channelName/latest-nixos-$arch.ova", "$releasePrefix/nixos-$releaseVersion-$arch.ova");
-        redirect("$channelName/latest-nixos-$arch.ova.sha256", "$releasePrefix/nixos-$releaseVersion-$arch.ova.sha256");
     }
 }
