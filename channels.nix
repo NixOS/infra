@@ -57,31 +57,15 @@ rec {
     "nixos-26.05" = {
       job = "nixos/release-26.05/tested";
       variant = "primary";
-      status = "deprecated";
+      status = "unmaintained";
     };
     "nixos-26.05-small" = {
       job = "nixos/release-26.05-small/tested";
       variant = "small";
-      status = "deprecated";
+      status = "unmaintained";
     };
     "nixpkgs-26.05-darwin" = {
       job = "nixpkgs/nixpkgs-26.05-darwin/darwin-tested";
-      variant = "darwin";
-      status = "deprecated";
-    };
-
-    "nixos-25.11" = {
-      job = "nixos/release-25.11/tested";
-      variant = "primary";
-      status = "unmaintained";
-    };
-    "nixos-25.11-small" = {
-      job = "nixos/release-25.11-small/tested";
-      variant = "small";
-      status = "unmaintained";
-    };
-    "nixpkgs-25.11-darwin" = {
-      job = "nixpkgs/nixpkgs-25.11-darwin/darwin-tested";
       variant = "darwin";
       status = "unmaintained";
     };
