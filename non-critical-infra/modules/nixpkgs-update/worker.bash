@@ -17,18 +17,41 @@ function run-nixpkgs-update {
 	if [ $exit_code -eq 124 ]; then
 		echo "Update was interrupted because it was taking too long."
 	fi
-	msg="DONE $attr_path $exit_code"
+	if [[ -n $request_id ]]; then
+		previous_id=$request_id
+		read -r request_id </proc/sys/kernel/random/uuid
+		msg="DONE2 $previous_id $exit_code $request_id"
+	else
+		msg="DONE $attr_path $exit_code"
+	fi
 }
 
-msg=READY
+msg=
+request_id=
 while true; do
+	if [[ ! -S $socket ]]; then
+		sleep 5
+		continue
+	fi
+	# Keep the request ID across lost replies. After a rollback never turn
+	# a tagged completion into a bare DONE for a potentially different job.
+	if [[ $socket -ef $socket.v2 ]]; then
+		if [[ -z $request_id ]]; then
+			read -r request_id </proc/sys/kernel/random/uuid
+			msg="READY2 $request_id"
+		fi
+	elif [[ -n $request_id || -z $msg ]]; then
+		request_id=
+		msg=READY
+	fi
 	response=$(echo "$msg" | socat -t5 UNIX-CONNECT:"$socket" - || true)
 	case "$response" in
 	"") # connection error; retry
 		sleep 5
 		;;
 	NOJOBS)
-		msg=READY
+		msg=
+		request_id=
 		sleep 60
 		;;
 	JOB\ *)
